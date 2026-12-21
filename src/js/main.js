@@ -1,5 +1,12 @@
+const fontAwesomeIcons = {
+    temperature: "fa-solid fa-temperature-high",
+    cloud: "fa-solid fa-cloud",
+    droplet: "fa-solid fa-droplet",
+    wind: "fa-solid fa-wind"
+}
+
 function strFormatter(name) {
-    return name.trim();
+    return name.trim()
 }
 
 async function coordinates(city) {
@@ -22,13 +29,13 @@ async function currentWeather(city) {
     }
     
     weatherData.data = {
-        city_name: coords.data.name,
+        city: coords.data.name,
         temp: weatherData.data.main.temp,
-        feels_like: weatherData.data.main.feels_like,
-        temp_min: weatherData.data.main.temp_min,
-        temp_max:weatherData.data.main.temp_max,
-        weather: weatherData.data.weather[0].main,
-        description: weatherData.data.weather[0].description,
+        feelsLike: weatherData.data.main.feels_like,
+        min: weatherData.data.main.temp_min,
+        max:weatherData.data.main.temp_max,
+        sky: weatherData.data.weather[0].main,
+        skyDescription: weatherData.data.weather[0].description,
         wind: weatherData.data.wind.speed,
         humidity: weatherData.data.main.humidity
     }

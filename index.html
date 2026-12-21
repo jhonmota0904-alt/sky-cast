@@ -4,11 +4,51 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sky Cast</title>
-  
+    <link rel="stylesheet" href="src/css/style.css">
 </head>
 <body>
-    <h1>Sky Cast</h1>
+    <main class="main">
+        <header class="header-box">
+            <h1 class="title">Sky Cast</h1>
+        </header>
+        
+        <form id="research" class="research-box">
+            <fieldset>
+                <label for="user-input">City name</label>
+                <input type="text" id="user-input" placeholder="London">
+            </fieldset>
+            <button type="submit">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+        </form>
 
+        <section class="weather-info">
+            <div class="place-box">
+                <div class="city"></div>
+            </div>
+
+            <div class="temperatures-box">
+                <div class="temp min"></div>
+                <div class="temp current"></div>
+                <div class="temp feels-like"></div>
+                <div class="temp max"></div>
+            </div>
+
+            <div class="sky-box">
+                <div class="sky"></div>
+                <div class="sky-description"></div>
+            </div>
+
+            <div class="humid-wind-box">
+                <div class="humid"></div>
+                <div class="wind"></div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="https://kit.fontawesome.com/3d297f2a2b.js" crossorigin="anonymous"></script>
     <script src="src/js/config.js"></SCript>
     <script src="src/js/apis.js"></script>
     <script src="src/js/main.js"></script>
