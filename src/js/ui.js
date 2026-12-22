@@ -2,9 +2,9 @@
 const cityName = document.querySelector('.city');
 
 // Current temperature and daily info
+const currentIcon = document.querySelector('.current-icon');
 const tempMin = document.querySelector('.temp.min');
 const tempCurrent = document.querySelector('.temp.current');
-const tempFeelsLike = document.querySelector('.temp.feels-like');
 const tempMax = document.querySelector('.temp.max');
 
 // Sky condition
@@ -28,25 +28,29 @@ function infoSpan (info) {
 }
 
 async function render(weatherInfo) {
+    // Name
     cityName.replaceChildren(
         infoSpan(weatherInfo.city)
     );
+    // Min
     tempMin.replaceChildren(
-        iconSpan(fontAwesomeIcons.temperature), 
+        infoSpan('Min: '),
         infoSpan(`${Math.round(weatherInfo.min)}°C`)
+    );
+    // Current
+    currentIcon.replaceChildren(
+        iconSpan(fontAwesomeIcons.cloud)
     );
     tempCurrent.replaceChildren(
         iconSpan(fontAwesomeIcons.temperature), 
         infoSpan(`${Math.round(weatherInfo.temp)}°C`)
     );
-    tempFeelsLike.replaceChildren(
-        iconSpan(fontAwesomeIcons.temperature), 
-        infoSpan(`${Math.round(weatherInfo.feelsLike)}°C`)
-    );
+    // Max
     tempMax.replaceChildren(
-        iconSpan(fontAwesomeIcons.temperature), 
+        infoSpan('Max: '),
         infoSpan(`${Math.round(weatherInfo.max)}°C`)
     );
+    // Sky
     sky.replaceChildren(
         iconSpan(fontAwesomeIcons.cloud), 
         infoSpan(weatherInfo.sky)
@@ -54,10 +58,13 @@ async function render(weatherInfo) {
     skyDescription.replaceChildren(
         infoSpan(weatherInfo.skyDescription)
     );
+
+    // Humidity
     humidity.replaceChildren(
         iconSpan(fontAwesomeIcons.droplet), 
         infoSpan(`${Math.round(weatherInfo.humidity)}%`)
     );
+    // Wind
     windSpeed.replaceChildren(
         iconSpan(fontAwesomeIcons.wind), 
         infoSpan(`${weatherInfo.wind} m/s`)
@@ -75,5 +82,5 @@ async function searchWeather(event) {
 
 document.getElementById('research').addEventListener("submit", searchWeather);
 
-
+render(testData);
 

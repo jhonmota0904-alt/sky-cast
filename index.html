@@ -8,18 +8,19 @@
 </head>
 <body>
     <main class="main">
-        <header class="header-box">
-            <h1 class="title">Sky Cast</h1>
-        </header>
-        
+
         <form id="research" class="research-box">
             <fieldset>
-                <label for="user-input">City name</label>
+                <label for="user-input">
+                    <i class="fa-solid fa-earth-americas"></i>
+                </label>
+
                 <input type="text" id="user-input" placeholder="London">
+            
+                <button type="submit" class="search-button">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
             </fieldset>
-            <button type="submit">
-                <i class="fa-solid fa-magnifying-glass"></i>
-            </button>
         </form>
 
         <section class="weather-info">
@@ -28,23 +29,32 @@
             </div>
 
             <div class="temperatures-box">
-                <div class="temp min"></div>
-                <div class="temp current"></div>
-                <div class="temp feels-like"></div>
-                <div class="temp max"></div>
+                <div class="main-temp">
+                    <div class="current-icon"></div>
+                    <div class="temp current"> </div>
+                </div>
+                <div class="min-max">
+                    <div class="temp min"></div>
+                    <div class="temp max"></div>
+                </div>
             </div>
 
-            <div class="sky-box">
-                <div class="sky"></div>
-                <div class="sky-description"></div>
+            <div class="more-info">
+                <div class="humid-wind-box">
+                    <div class="humid"></div>
+                    <div class="wind"></div>
+                </div>
+                <div class="sky-box">
+                    <div class="sky"></div>
+                    <div class="sky-description"></div>
+                </div>
             </div>
-
-            <div class="humid-wind-box">
-                <div class="humid"></div>
-                <div class="wind"></div>
-            </div>
-
         </section>
+
+        <footer class="header-box">
+            <p class="name-foot">Sky Cast</p>
+        </footer>
+        
 
     </main>
 
