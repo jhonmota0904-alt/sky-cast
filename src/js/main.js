@@ -31,7 +31,6 @@ async function currentWeather(city) {
     weatherData.data = {
         city: coords.data.name,
         temp: weatherData.data.main.temp,
-        feelsLike: weatherData.data.main.feels_like,
         min: weatherData.data.main.temp_min,
         max:weatherData.data.main.temp_max,
         sky: weatherData.data.weather[0].main,
