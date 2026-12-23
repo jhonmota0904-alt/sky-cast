@@ -1,6 +1,6 @@
 /* ===== ROOT ===== */
 :root {
-    --light-blue: #E9F1FA;
+    --light-blue: rgba(233, 241, 250, 0.75);
     --bright-blue: #00ABE4;
     --white: #FFFFFF;
     --light-gray: #595b69;
@@ -26,7 +26,10 @@ body {
     display: flex;
     justify-content: center;
     padding: 1rem;
-    background-color: white;
+    min-height: 100dvh;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
 /* Main */
@@ -65,6 +68,10 @@ body {
     border: none;
     font-size: clamp(1rem, 1rem +0.5vw, 2rem);
     padding: 0.5rem;
+}
+
+.search-button, .research-box label {
+    cursor:pointer;
 }
 
 #user-input {

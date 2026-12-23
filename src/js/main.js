@@ -5,19 +5,80 @@ const fontAwesomeIcons = {
     wind: "fa-solid fa-wind"
 };
 
-const baseUrl = 'https://openweathermap.org/payload/api/media/file/';
+const weatherImgUrl = 'https://openweathermap.org/payload/api/media/file/';
 
 const weatherImg = {
-    clearSky: `${baseUrl}01d.png`,
-    fewClouds: `${baseUrl}02d.png`,
-    scatteredClouds: `${baseUrl}03d.png`,
-    brokenClouds: `${baseUrl}04d.png`,
-    showerRain: `${baseUrl}09d.png`,
-    rain: `${baseUrl}10d.png`,
-    thunderStorm: `${baseUrl}11d.png`,
-    snow: `${baseUrl}13d.png`,
-    mist: `${baseUrl}50d.png`,
+    clearSky: `${weatherImgUrl}01d.png`,
+    fewClouds: `${weatherImgUrl}02d.png`,
+    scatteredClouds: `${weatherImgUrl}03d.png`,
+    brokenClouds: `${weatherImgUrl}04d.png`,
+    showerRain: `${weatherImgUrl}09d.png`,
+    rain: `${weatherImgUrl}10d.png`,
+    thunderStorm: `${weatherImgUrl}11d.png`,
+    snow: `${weatherImgUrl}13d.png`,
+    mist: `${weatherImgUrl}50d.png`,
 };
+
+const backgroundImg = {
+    brokenClouds: [
+        "src/img/brokenClouds/01.jpg",
+        "src/img/brokenClouds/02.jpg",
+        "src/img/brokenClouds/03.jpg",
+        "src/img/brokenClouds/04.jpg",
+        "src/img/brokenClouds/05.jpg",
+        "src/img/brokenClouds/06.jpg",
+        "src/img/brokenClouds/07.jpg"
+    ],
+    clearSky: [
+        "src/img/clearSky/01.jpg",
+        "src/img/clearSky/02.jpg",
+        "src/img/clearSky/03.jpg",
+        "src/img/clearSky/04.jpg",
+        "src/img/clearSky/05.jpg",
+    ],
+    clouds: [
+        "src/img/clouds/01.jpg",
+        "src/img/clouds/02.jpg",
+        "src/img/clouds/03.jpg",
+        "src/img/clouds/04.jpg",
+        "src/img/clouds/05.jpg",
+        "src/img/clouds/06.jpg",
+        "src/img/clouds/07.jpg"
+    ],
+    mist:[
+        "src/img/mist/01.jpg",
+        "src/img/mist/02.jpg",
+        "src/img/mist/03.jpg",
+        "src/img/mist/04.jpg",
+        "src/img/mist/05.jpg",
+        "src/img/mist/06.jpg"
+    ],
+    rain:[
+        "src/img/rain/01.jpg",
+        "src/img/rain/02.jpg",
+        "src/img/rain/03.jpg",
+        "src/img/rain/04.jpg",
+        "src/img/rain/05.jpg",
+        "src/img/rain/06.jpg"
+    ],
+    snow:[
+        "src/img/snow/01.jpg",
+        "src/img/snow/02.jpg",
+        "src/img/snow/03.jpg",
+        "src/img/snow/04.jpg",
+        "src/img/snow/05.jpg",
+        "src/img/snow/06.jpg"
+    ],
+    thunderstorm:[
+        "src/img/thunderstorm/01.jpg",
+        "src/img/thunderstorm/02.jpg",
+        "src/img/thunderstorm/03.jpg",
+        "src/img/thunderstorm/04.jpg",
+        "src/img/thunderstorm/05.jpg",
+        "src/img/thunderstorm/06.jpg",
+        "src/img/thunderstorm/07.jpg"
+    ]
+}
 
 function strFormatter(name) {
     return name.trim()
@@ -60,7 +121,6 @@ async function currentWeather(city) {
         wind: weatherData.data.wind.speed,
         humidity: weatherData.data.main.humidity
     }
-    console.log(weatherData);
 
     return weatherData;
 }

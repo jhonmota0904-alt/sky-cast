@@ -1,3 +1,6 @@
+// Body
+const body = document.body;
+
 // City name
 const cityName = document.querySelector('.city');
 const country = document.querySelector('.country');
@@ -38,8 +41,6 @@ function skyImg(weatherId) {
     else if ([300, 301, 302, 310, 311, 312, 313, 314, 321, 520, 521, 522, 531].includes(weatherId)) {type = weatherImg.showerRain}
     else if ([200, 201, 202, 210, 211, 212, 221, 230, 231, 232].includes(weatherId)) { type = weatherImg.thunderStorm}
 
-
-    console.log(type);
     img.src = type;
     return img; 
 }
@@ -48,6 +49,23 @@ function infoSpan(info) {
     const span =  document.createElement('span');
     span.textContent = info;
     return span;
+}
+
+function imgList(weatherId) {
+    if (weatherId === 800) {return backgroundImg.clearSky}
+    else if ([801, 802].includes(weatherId)) {return backgroundImg.clouds}
+    else if ([803, 804].includes(weatherId)) {return backgroundImg.brokenClouds}
+    else if ([701, 711, 721, 731, 741, 751, 761, 762, 771, 781].includes(weatherId)) {return backgroundImg.mist}
+    else if ([511, 600, 601, 602, 611, 612, 613, 615, 616, 620, 621, 622].includes(weatherId)) {return backgroundImg.snow}
+    else if ([500, 501, 502, 503, 504, 300, 301, 302, 310, 311, 312, 313, 314, 321, 520, 521, 522, 531].includes(weatherId)) {return backgroundImg.rain}
+    else if ([200, 201, 202, 210, 211, 212, 221, 230, 231, 232].includes(weatherId)) { return backgroundImg.thunderstorm}
+}
+
+function randomBackground(weatherID) {
+    const iList = imgList(weatherID);
+    let randint = Math.floor(Math.random() * (iList.length - 0)) + 0;
+
+    return iList[randint];
 }
 
 async function render(weatherInfo) {
@@ -98,11 +116,15 @@ async function render(weatherInfo) {
         iconSpan(fontAwesomeIcons.droplet), 
         infoSpan(`${Math.round(weatherInfo.humidity)}%`)
     );
+
     // Wind
     windSpeed.replaceChildren(
         iconSpan(fontAwesomeIcons.wind), 
         infoSpan(`${weatherInfo.wind} m/s`)
     );
+
+    // Background color
+    body.style.backgroundImage = `url("${randomBackground(weatherInfo.weatherId)}")`;
 }
 
 async function searchWeather(event) {
@@ -117,5 +139,6 @@ async function searchWeather(event) {
 document.getElementById('research').addEventListener("submit", searchWeather);
 
 render(testData);
+
 
 
