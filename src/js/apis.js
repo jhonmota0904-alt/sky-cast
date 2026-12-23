@@ -100,3 +100,10 @@ async function weatherAPI(lat, lon) {
     }
 }
 
+// Get the flag image from Country Flags API
+function flagAPI(country) {
+    const i = document.createElement('img');
+    i.classList.add('flag-img'),
+    i.src = `https://flagsapi.com/${country}/flat/64.png`;
+    return i;
+}

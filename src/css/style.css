@@ -82,10 +82,28 @@ body {
 
 .place-box {
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     width: 100%;
-    justify-content: center;
+    align-items: center;
     font-size: clamp(1rem, 1rem + 7vw, 3rem);
+}
+
+.country-flag {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    gap: 0.8rem;
+}
+
+.country {
+    font-size: clamp(1rem, 1rem + 5vw, 2.5rem);
+}
+
+.flag-img {
+    width: clamp(3rem, 1rem + 5vw, 4rem);
+    height: auto;
 }
 
 .temperatures-box {
@@ -184,6 +202,18 @@ body {
         font-size: clamp(3rem, 3rem + 1vw, 4rem);
     }
 
+    .country-flag {
+        gap: 1.5rem;
+    }
+
+    .country {
+        font-size: clamp(2rem, 2rem + 5vw, 2.5rem);
+    }
+
+    .flag-img {
+        width: clamp(4rem, 2rem + 5vw, 5rem);
+    }
+    
     .temperatures-box {
         flex-direction: row;
         min-height: 10rem;

@@ -1,5 +1,7 @@
 // City name
 const cityName = document.querySelector('.city');
+const country = document.querySelector('.country');
+const flag = document.querySelector('.flag');
 
 // Current temperature and daily info
 const currentIcon = document.querySelector('.current-icon');
@@ -15,13 +17,34 @@ const skyDescription = document.querySelector('.sky-description');
 const humidity = document.querySelector('.humid');
 const windSpeed = document.querySelector('.wind');
 
-function iconSpan (icon) {
+function iconSpan(icon) {
     const i = document.createElement('i');
     i.className = icon;
     return i;
 }
 
-function infoSpan (info) {
+function skyImg(weatherId) {
+    const img = document.createElement('img');
+    img.classList.add('sky-img');
+    let type;
+
+    if (weatherId === 800) {type = weatherImg.clearSky}
+    else if (weatherId === 801) {type = weatherImg.fewClouds}
+    else if (weatherId === 802) {type = weatherImg.scatteredClouds}
+    else if ([803, 804].includes(weatherId)) {type = weatherImg.brokenClouds}
+    else if ([701, 711, 721, 731, 741, 751, 761, 762, 771, 781].includes(weatherId)) {type = weatherImg.mist}
+    else if ([511, 600, 601, 602, 611, 612, 613, 615, 616, 620, 621, 622].includes(weatherId)) {type = weatherImg.snow}
+    else if ([500, 501, 502, 503, 504].includes(weatherId)) {type = weatherImg.rain}
+    else if ([300, 301, 302, 310, 311, 312, 313, 314, 321, 520, 521, 522, 531].includes(weatherId)) {type = weatherImg.showerRain}
+    else if ([200, 201, 202, 210, 211, 212, 221, 230, 231, 232].includes(weatherId)) { type = weatherImg.thunderStorm}
+
+
+    console.log(type);
+    img.src = type;
+    return img; 
+}
+
+function infoSpan(info) {
     const span =  document.createElement('span');
     span.textContent = info;
     return span;
@@ -32,6 +55,17 @@ async function render(weatherInfo) {
     cityName.replaceChildren(
         infoSpan(weatherInfo.city)
     );
+     
+    // Country 
+    country.replaceChildren(
+        infoSpan(weatherInfo.country),
+    )
+
+    // Flag
+    flag.replaceChildren(
+        flagAPI(weatherInfo.country)
+    )
+
     // Min
     tempMin.replaceChildren(
         infoSpan('Min: '),
@@ -52,7 +86,7 @@ async function render(weatherInfo) {
     );
     // Sky
     sky.replaceChildren(
-        iconSpan(fontAwesomeIcons.cloud), 
+        skyImg(weatherInfo.weatherId), 
         infoSpan(weatherInfo.sky)
     ); 
     skyDescription.replaceChildren(
@@ -83,4 +117,5 @@ async function searchWeather(event) {
 document.getElementById('research').addEventListener("submit", searchWeather);
 
 render(testData);
+
 
