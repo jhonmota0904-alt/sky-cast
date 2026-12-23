@@ -164,6 +164,16 @@ body {
     width: 55%;
 }
 
+.sky {
+    display: flex;
+    align-items: center;
+}
+
+.sky-img {
+    width: 50px;
+    height: auto;
+}
+
 .humid, .wind, .sky {
     display: flex;
     flex-direction: row;
@@ -242,6 +252,10 @@ body {
 
     .temp.current {
         font-size: clamp(2.5rem, 2.5rem + 2vw, 3.5rem);
+    }
+
+    .sky-img {
+        width: 100px;
     }
 
     .humid, .wind, .sky-box {
