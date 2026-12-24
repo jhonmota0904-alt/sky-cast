@@ -1,0 +1,4 @@
+const API_CONFIG = {
+    OPEN_WEATHER_KEY: "YOUR_KEY_HERE"
+};
+

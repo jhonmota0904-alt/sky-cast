@@ -138,7 +138,7 @@ async function searchWeather(event) {
 
 document.getElementById('research').addEventListener("submit", searchWeather);
 
-render(testData);
+if (typeof testData !== 'undefined') render(testData);
 
 
 

@@ -1,4 +1,4 @@
-const openweather_api = API_CONFIG.OPEN_WEATHER_KEY;
+const openweather_api = (typeof API_CONFIG !== 'undefined' && API_CONFIG.OPEN_WEATHER_KEY) || '';
 
 // Get the latitude and longitude with OpenWeather's GEOCODING API
 async function coordinatesAPI(city) {
@@ -7,7 +7,7 @@ async function coordinatesAPI(city) {
             q: city,
             appid: openweather_api
         });
-        const url = `http://api.openweathermap.org/geo/1.0/direct?${params}`;
+        const url = `https://api.openweathermap.org/geo/1.0/direct?${params}`;
         const response = await fetch(url);
 
         if (!response.ok) {
