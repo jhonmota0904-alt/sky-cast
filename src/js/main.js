@@ -84,22 +84,18 @@ function strFormatter(name) {
     return name.trim()
 }
 
-function skyIcon(sky) {
-    switch (sky) {
-        case 'cloud': 
-            return
-    }
-}
-
-async function coordinates(city) {
-    const coords = await coordinatesAPI(city);
-    return coords;
-}
 
 async function currentWeather(city) {
     city = strFormatter(city);
+    if (!city) {
+        return {
+            response_status: 400,
+            error: "Type a city",
+            data: []
+        }
+    }
 
-    const coords = await coordinates(city);
+    const coords = await coordinatesAPI(city);
     if (coords.response_status !== 200) {
         return coords;
     }

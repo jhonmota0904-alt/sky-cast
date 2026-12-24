@@ -68,6 +68,15 @@ function randomBackground(weatherID) {
     return iList[randint];
 }
 
+// Get the flag image from Country Flags 
+function createFlagImg(country) {
+    const img = document.createElement('img');
+    img.classList.add('flag-img'),
+    img.src = `https://flagsapi.com/${country}/flat/64.png`;
+    img.alt = `Flag from ${country}`
+    return img;
+}
+
 async function render(weatherInfo) {
     // Name
     cityName.replaceChildren(
@@ -81,7 +90,7 @@ async function render(weatherInfo) {
 
     // Flag
     flag.replaceChildren(
-        flagAPI(weatherInfo.country)
+        createFlagImg(weatherInfo.country)
     )
 
     // Min
@@ -132,6 +141,9 @@ async function searchWeather(event) {
 
     const userInput = document.getElementById('user-input').value;
     const weatherInfo = await currentWeather(userInput);
+    if (!weatherInfo.response_status !== 200) {
+        throw new Error(weatherInfo.error)
+    };
 
     render(weatherInfo.data);
 }
