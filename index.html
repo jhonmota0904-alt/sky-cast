@@ -11,14 +11,16 @@
 
         <form id="research" class="research-box">
             <fieldset>
+                <legend class="">Search climate</legend>
                 <label for="user-input">
-                    <i class="fa-solid fa-earth-americas"></i>
+                    <i class="fa-solid fa-earth-americas" aria-hidden="true"></i>
+                    <span class="sr-only">Search city</span>
                 </label>
 
-                <input type="text" id="user-input" placeholder="London">
+                <input type="text" id="user-input" placeholder="Ex: London">
             
                 <button id="search-button" type="submit" class="search-button">
-                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
                 </button>
             </fieldset>
         </form>
@@ -28,7 +30,7 @@
                 <div class="city"></div>
                 <div class="country-flag">
                     <span class="country"></span>
-                    <span class="flag"></span>
+                    <span class="flag" aria-hidden="true"></span>
                 </div>
             </div>
 
@@ -54,7 +56,7 @@
             </div>
         </section>
 
-        <footer class="header-box">
+        <footer class="footer-box">
             <p class="name-foot">Sky Cast</p>
         </footer>
     </main>
