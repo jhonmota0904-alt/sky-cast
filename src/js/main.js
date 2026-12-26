@@ -83,14 +83,9 @@ const backgroundImg = {
     ]
 }
 
-function strFormatter(name) {
-    return name.trim()
-}
-
-
 async function currentWeather(city) {
-    city = strFormatter(city);
     if (!city) {
+        showToast("Type a city", "invalid")
         return {
             response_status: 400,
             error: "Type a city",

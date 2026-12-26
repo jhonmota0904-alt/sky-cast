@@ -78,10 +78,6 @@ function createFlagImg(country) {
     return img;
 }
 
-function toast(text) {
-    window.alert(text); // It will become a toast
-}
-
 // Loading state
 const searchButton = document.getElementById('search-button');
 function setLoading(bool) {
@@ -91,6 +87,10 @@ function setLoading(bool) {
     } else {
         searchButton.classList.remove('disabled');
     }
+}
+
+function strFormatter(name) {
+    return name.trim()
 }
 
 function render(weatherInfo) {
@@ -163,17 +163,17 @@ async function searchWeather(event) {
 
         setLoading(true);
 
-        const userInput = document.getElementById('user-input').value;
+        const userInput = strFormatter(document.getElementById('user-input').value);
 
         if (!userInput) {
-            toast('Type a city.');
+            showToast('Type a city', "invalid");
             return;
         }
 
         const weatherInfo = await currentWeather(userInput);
 
         if (weatherInfo.response_status !== 200) {
-            toast(weatherInfo.error || 'Error while searching for climate');
+            showToast(weatherInfo.error || 'Error while searching for climate', "error");
             console.log(weatherInfo)
             return;
         };

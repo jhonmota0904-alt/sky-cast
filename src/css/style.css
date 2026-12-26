@@ -6,6 +6,8 @@
     --white: #FFFFFF;
     --light-gray: #595b69;
     --dark-gray: #404040;
+    --toast-error: #ff0000;
+    --toast-invalid: #ffa500;
 }
 
 /* ===== RESET ===== */
@@ -222,6 +224,100 @@ body {
     white-space: nowrap;
     border: 0;
 }
+
+/* TOAST NOTIFICATION*/
+#toast-box {
+    position: fixed;
+    bottom: 3%;
+    right: 3%;
+    display: flex;
+    align-items: flex-end;
+    flex-direction: column;
+}
+
+.toast {
+    width: clamp(15rem, 10rem + 20vh, 30rem);
+    height: clamp(4.5rem, 3rem + 10vh, 6rem);
+    background-color: var(--white);
+    font-weight: 500;
+    padding-right: clamp(1rem, 1rem + 1vh, 4rem);
+    padding-left: clamp(1rem, 1rem + 1vh, 4rem);
+    margin-top: clamp(1rem, 1rem + 5vh, 2rem);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    position: relative;
+    transform: translateX(100%);
+    opacity: 1;
+    animation: 
+        move-left 0.5s linear forwards,
+        fade 0.5s ease-out 4.5s forwards;
+}
+.toast:hover {
+    animation-play-state: paused;
+}
+.toast:hover::after {
+    animation-play-state: paused;
+}
+
+@keyframes move-left {
+    100% {transform: translateX(0);}
+}
+@keyframes fade {
+    from {opacity: 1;}
+    to {opacity: 0;}
+}
+
+.toast .toast-msg {
+    font-size: clamp(1rem, 1rem + 0.5vh, 2rem);
+}
+
+.toast .toast-icon {
+    margin-right: clamp(1rem, 1rem + 1vh, 3rem);
+    font-size: clamp(1rem, 1rem + 1vh, 3rem);
+}
+.toast.success .toast-icon {
+    color: var(--toast-success)
+}
+.toast.error .toast-icon {
+    color: var(--toast-error)
+}
+.toast.invalid .toast-icon {
+    color: var(--toast-invalid)
+}
+
+.toast::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width:  100%;
+    height:  5px;
+    animation: anim 5s linear forwards;
+}
+
+@keyframes anim {
+    100%{
+        width: 0;
+    }
+}
+
+.toast.error::after {
+    background-color: var(--toast-error);
+}
+.toast.invalid::after {
+    background-color: var(--toast-invalid);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
 
 @media (min-width: 500px) {
 
