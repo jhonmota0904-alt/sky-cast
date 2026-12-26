@@ -1,12 +1,12 @@
 /* ===== ROOT ===== */
 :root {
-    --light-blue: rgba(233, 241, 250, 0.75);
-    --bright-blue: #00ABE4;
+    --light-blue: rgba(233, 241, 250, 0.85);
+    --light-blue-text: rgb(233, 241, 250);
+    --bright-blue: #00769E ;
     --white: #FFFFFF;
     --light-gray: #595b69;
     --dark-gray: #404040;
 }
-
 
 /* ===== RESET ===== */
 *, *::before, *::after {
@@ -66,7 +66,7 @@ body {
     background-color: transparent;
     color: inherit;
     border: none;
-    font-size: clamp(1rem, 1rem +0.5vw, 2rem);
+    font-size: clamp(1rem, 1rem + 0.5vw, 2rem);
     padding: 0.5rem;
 }
 
@@ -82,6 +82,13 @@ body {
 
 .disabled {
     opacity: 0.5;
+}
+
+#user-input:focus-visible,
+.search-button:focus-visible,
+.research-box label:focus-visible {
+    outline: 2px solid var(--bright-blue);
+    border-radius: 1rem;
 }
 
 /* Weather Info*/
@@ -120,12 +127,11 @@ body {
 .temperatures-box {
     width: 100%;
     background-color: var(--bright-blue);
-    color: var(--light-blue);
+    color: var(--light-blue-text);
     padding: 0.5rem;
     border-radius: 1rem;
     display: flex;
     flex-direction: column;
-    padding: 0.5rem;
     gap: 1rem;
 }
 
@@ -195,13 +201,26 @@ body {
 }
 
 /* Footer */
-.header-box {
+.footer-box {
     width: 100%;
     text-align: center;
 }
 
 .name-foot {
     color: var(--light-gray);
+}
+
+.sr-only {
+    color: var(--dark-gray);
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
 @media (min-width: 500px) {
@@ -270,4 +289,3 @@ body {
         font-size: 1.5rem;
     }
 }
-
