@@ -8,6 +8,7 @@
     --dark-gray: #404040;
     --toast-error: #ff0000;
     --toast-invalid: #ffa500;
+    --weather-bg: url("../img/default/01.jpg");
 }
 
 /* ===== RESET ===== */
@@ -29,10 +30,17 @@ body {
     justify-content: center;
     padding: 1rem;
     min-height: 100dvh;
+    background-image: var(--weather-bg);
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    transition: background-image 1s;
+}
+
+
+/* hide */
+.weather-info.hidden,
+.min-max.hidden {
+    display: none;
 }
 
 /* Main */
@@ -120,6 +128,13 @@ body {
 
 .country {
     font-size: clamp(1rem, 1rem + 5vw, 2.5rem);
+}
+
+.city {
+    font-size: inherit;
+    font-weight: inherit;
+    margin: 0;
+    overflow-wrap: break-word;
 }
 
 .flag-img {
@@ -278,9 +293,7 @@ body {
     margin-right: clamp(1rem, 1rem + 1vh, 3rem);
     font-size: clamp(1rem, 1rem + 1vh, 3rem);
 }
-.toast.success .toast-icon {
-    color: var(--toast-success)
-}
+
 .toast.error .toast-icon {
     color: var(--toast-error)
 }

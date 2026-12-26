@@ -16,7 +16,7 @@ async function coordinatesAPI(city) {
             let error = `HTTP ${response.status}`;
             try {
                 const body = await response.json();
-                error = body?.error || error;
+                error = body?.message || body?.error || error;
             } catch {}
 
             return {
@@ -27,7 +27,7 @@ async function coordinatesAPI(city) {
         }
 
         const locations = await response.json();
-        const location = locations[0] || [];
+        const location = locations[0];
 
         if (!location) {
             return {
@@ -72,7 +72,7 @@ async function weatherAPI(lat, lon) {
             let error = `HTTP ${response.status}`;
             try {
                 const body = await response.json();
-                error = body?.error || error;
+                error = body?.message || body?.error || error;
             } catch {}
 
             return {
@@ -82,7 +82,7 @@ async function weatherAPI(lat, lon) {
             }
         }
 
-        const data = await response.json() || [];
+        const data = await response.json();
         if (!data || !data.main || !data.weather || data.weather.length === 0) {
             return {
                 response_status: 404,

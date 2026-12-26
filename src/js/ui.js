@@ -1,16 +1,21 @@
 // Body
 const body = document.body;
 
+// Info box 
+const infoBox = document.querySelector('.weather-info');
+
 // City name
 const cityName = document.querySelector('.city');
 const country = document.querySelector('.country');
 const flag = document.querySelector('.flag');
 
 // Current temperature and daily info
-const currentIcon = document.querySelector('.current-icon');
 const tempMin = document.querySelector('.temp.min');
 const tempCurrent = document.querySelector('.temp.current');
 const tempMax = document.querySelector('.temp.max');
+
+// Min / Max div
+const minMax = document.querySelector('.min-max');
 
 // Sky condition
 const sky = document.querySelector('.sky');
@@ -19,6 +24,8 @@ const skyDescription = document.querySelector('.sky-description');
 // Humidity and wind velocity
 const humidity = document.querySelector('.humid');
 const windSpeed = document.querySelector('.wind');
+
+
 
 function iconSpan(icon) {
     const i = document.createElement('i');
@@ -64,7 +71,7 @@ function imgList(weatherId) {
 
 function randomBackground(weatherID) {
     const iList = imgList(weatherID);
-    let randint = Math.floor(Math.random() * (iList.length - 0)) + 0;
+    let randint = Math.floor(Math.random() * iList.length);
 
     return iList[randint];
 }
@@ -72,7 +79,7 @@ function randomBackground(weatherID) {
 // Get the flag image from Country Flags 
 function createFlagImg(country) {
     const img = document.createElement('img');
-    img.classList.add('flag-img'),
+    img.classList.add('flag-img');
     img.src = `https://flagsapi.com/${country}/flat/64.png`;
     img.alt = `Flag from ${country}`
     return img;
@@ -91,6 +98,91 @@ function setLoading(bool) {
 
 function strFormatter(name) {
     return name.trim()
+}
+
+const weatherImgUrl = 'https://openweathermap.org/payload/api/media/file/';
+
+const fontAwesomeIcons = {
+    temperature: "fa-solid fa-temperature-high",
+    cloud: "fa-solid fa-cloud",
+    droplet: "fa-solid fa-droplet",
+    wind: "fa-solid fa-wind"
+};
+
+const weatherImg = {
+    clearSky: `${weatherImgUrl}01d.png`,
+    fewClouds: `${weatherImgUrl}02d.png`,
+    scatteredClouds: `${weatherImgUrl}03d.png`,
+    brokenClouds: `${weatherImgUrl}04d.png`,
+    showerRain: `${weatherImgUrl}09d.png`,
+    rain: `${weatherImgUrl}10d.png`,
+    thunderStorm: `${weatherImgUrl}11d.png`,
+    snow: `${weatherImgUrl}13d.png`,
+    mist: `${weatherImgUrl}50d.png`,
+};
+
+const backgroundImg = {
+    brokenClouds: [
+        "../img/brokenClouds/01.jpg",
+        "../img/brokenClouds/02.jpg",
+        "../img/brokenClouds/03.jpg",
+        "../img/brokenClouds/04.jpg",
+        "../img/brokenClouds/05.jpg",
+        "../img/brokenClouds/06.jpg",
+        "../img/brokenClouds/07.jpg"
+    ],
+    clearSky: [
+        "../img/clearSky/01.jpg",
+        "../img/clearSky/02.jpg",
+        "../img/clearSky/03.jpg",
+        "../img/clearSky/04.jpg",
+        "../img/clearSky/05.jpg",
+    ],
+    clouds: [
+        "../img/clouds/01.jpg",
+        "../img/clouds/02.jpg",
+        "../img/clouds/03.jpg",
+        "../img/clouds/04.jpg",
+        "../img/clouds/05.jpg",
+        "../img/clouds/06.jpg",
+        "../img/clouds/07.jpg"
+    ],
+    mist:[
+        "../img/mist/01.jpg",
+        "../img/mist/02.jpg",
+        "../img/mist/03.jpg",
+        "../img/mist/04.jpg",
+        "../img/mist/05.jpg",
+        "../img/mist/06.jpg"
+    ],
+    rain:[
+        "../img/rain/01.jpg",
+        "../img/rain/02.jpg",
+        "../img/rain/03.jpg",
+        "../img/rain/04.jpg",
+        "../img/rain/05.jpg",
+        "../img/rain/06.jpg"
+    ],
+    snow:[
+        "../img/snow/01.jpg",
+        "../img/snow/02.jpg",
+        "../img/snow/03.jpg",
+        "../img/snow/04.jpg",
+        "../img/snow/05.jpg",
+        "../img/snow/06.jpg"
+    ],
+    thunderstorm:[
+        "../img/thunderstorm/01.jpg",
+        "../img/thunderstorm/02.jpg",
+        "../img/thunderstorm/03.jpg",
+        "../img/thunderstorm/04.jpg",
+        "../img/thunderstorm/05.jpg",
+        "../img/thunderstorm/06.jpg",
+        "../img/thunderstorm/07.jpg"
+    ],
+    default: [
+        "../img/default/01.jpg"
+    ]
 }
 
 function render(weatherInfo) {
@@ -117,16 +209,17 @@ function render(weatherInfo) {
         createFlagImg(weatherInfo.country)
     );
 
-    // Min
-    tempMin.replaceChildren(
-        infoSpan('Min: '),
-        infoSpan(`${Math.round(weatherInfo.min)}°C`)
-    );
     // Current
     tempCurrent.replaceChildren(
         iconSpan(fontAwesomeIcons.temperature), 
         infoSpan(`${Math.round(weatherInfo.temp)}°C`)
     );
+     // Min
+    tempMin.replaceChildren(
+        infoSpan('Min: '),
+        infoSpan(`${Math.round(weatherInfo.min)}°C`)
+    );
+
     // Max
     tempMax.replaceChildren(
         infoSpan('Max: '),
@@ -154,15 +247,24 @@ function render(weatherInfo) {
     );
 
     // Background color
-    body.style.backgroundImage = `url("${randomBackground(weatherInfo.weatherId)}")`;
+    body.style.setProperty('--weather-bg', `url("${randomBackground(weatherInfo.weatherId)}")`);
+
+    // Displays the infoBox
+    infoBox.classList.remove('hidden');
+
+    // hides min/max temperatures if they are equals 
+    if (weatherInfo.min === weatherInfo.max) {
+        minMax.classList.add('hidden');
+    } else {
+        minMax.classList.remove('hidden');
+    }
 }
 
 async function searchWeather(event) {
+       event.preventDefault();
+
     try {
-        event.preventDefault();
-
         setLoading(true);
-
         const userInput = strFormatter(document.getElementById('user-input').value);
 
         if (!userInput) {
@@ -174,19 +276,18 @@ async function searchWeather(event) {
 
         if (weatherInfo.response_status !== 200) {
             showToast(weatherInfo.error || 'Error while searching for climate', "error");
-            console.log(weatherInfo)
             return;
-        };
+        }
 
         render(weatherInfo.data);
+    } catch {
+        showToast('Unexpected error. Try again', 'error');
     } finally {
         setLoading(false);
     }
 }
 
 document.getElementById('research').addEventListener("submit", searchWeather);
-
-if (typeof testData !== 'undefined') render(testData);
 
 
 

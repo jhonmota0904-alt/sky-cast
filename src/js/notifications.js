@@ -4,7 +4,7 @@ const icons = {
     error: '<i class="fa-solid fa-circle-xmark"></i>'
 }
 
-function showToast(message, type) {
+function showToast(message, type = 'error') {
     const toast = document.createElement('div');
     toast.classList.add('toast', type);
 
@@ -15,11 +15,13 @@ function showToast(message, type) {
 
     
     switch (type) {
-        case ('error'):
+        case 'error':
             iconSpan.innerHTML = icons.error;
+            toast.setAttribute('role', 'alert');
             break;
-        case ('invalid'):
+        case 'invalid':
             iconSpan.innerHTML = icons.invalid;
+            toast.setAttribute('role', 'status');
             break;
         default:
             iconSpan.textContent = "";
