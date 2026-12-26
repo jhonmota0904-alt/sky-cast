@@ -77,6 +77,9 @@ const backgroundImg = {
         "src/img/thunderstorm/05.jpg",
         "src/img/thunderstorm/06.jpg",
         "src/img/thunderstorm/07.jpg"
+    ],
+    default: [
+        "src/img/default/01.jpg"
     ]
 }
 

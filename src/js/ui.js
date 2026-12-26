@@ -29,7 +29,7 @@ function iconSpan(icon) {
 function skyImg(weatherId) {
     const img = document.createElement('img');
     img.classList.add('sky-img');
-    let type;
+    let type = weatherImg.clearSky; // As default
 
     if (weatherId === 800) {type = weatherImg.clearSky}
     else if (weatherId === 801) {type = weatherImg.fewClouds}
@@ -59,6 +59,7 @@ function imgList(weatherId) {
     else if ([511, 600, 601, 602, 611, 612, 613, 615, 616, 620, 621, 622].includes(weatherId)) {return backgroundImg.snow}
     else if ([500, 501, 502, 503, 504, 300, 301, 302, 310, 311, 312, 313, 314, 321, 520, 521, 522, 531].includes(weatherId)) {return backgroundImg.rain}
     else if ([200, 201, 202, 210, 211, 212, 221, 230, 231, 232].includes(weatherId)) { return backgroundImg.thunderstorm}
+    else {return backgroundImg.default}
 }
 
 function randomBackground(weatherID) {
@@ -77,21 +78,44 @@ function createFlagImg(country) {
     return img;
 }
 
-async function render(weatherInfo) {
+function toast(text) {
+    window.alert(text); // It will become a toast
+}
+
+// Loading state
+const searchButton = document.getElementById('search-button');
+function setLoading(bool) {
+    searchButton.disabled = bool;
+    if (bool) {
+        searchButton.classList.add('disabled');
+    } else {
+        searchButton.classList.remove('disabled');
+    }
+}
+
+function render(weatherInfo) {
     // Name
     cityName.replaceChildren(
         infoSpan(weatherInfo.city)
     );
      
     // Country 
-    country.replaceChildren(
-        infoSpan(weatherInfo.country),
-    )
+    try {
+        const regionsNames = new Intl.DisplayNames([document.documentElement.lang], {type: 'region'});
+        country.replaceChildren(
+            infoSpan(regionsNames.of(weatherInfo.country))
+        );
+    } catch (error) {
+        console.error("Error do Intl: ", error);
+        country.replaceChildren(
+            infoSpan(weatherInfo.country)
+        );
+    }
 
     // Flag
     flag.replaceChildren(
         createFlagImg(weatherInfo.country)
-    )
+    );
 
     // Min
     tempMin.replaceChildren(
@@ -99,9 +123,6 @@ async function render(weatherInfo) {
         infoSpan(`${Math.round(weatherInfo.min)}°C`)
     );
     // Current
-    currentIcon.replaceChildren(
-        iconSpan(fontAwesomeIcons.cloud)
-    );
     tempCurrent.replaceChildren(
         iconSpan(fontAwesomeIcons.temperature), 
         infoSpan(`${Math.round(weatherInfo.temp)}°C`)
@@ -137,15 +158,30 @@ async function render(weatherInfo) {
 }
 
 async function searchWeather(event) {
-    event.preventDefault();
+    try {
+        event.preventDefault();
 
-    const userInput = document.getElementById('user-input').value;
-    const weatherInfo = await currentWeather(userInput);
-    if (!weatherInfo.response_status !== 200) {
-        throw new Error(weatherInfo.error)
-    };
+        setLoading(true);
 
-    render(weatherInfo.data);
+        const userInput = document.getElementById('user-input').value;
+
+        if (!userInput) {
+            toast('Type a city.');
+            return;
+        }
+
+        const weatherInfo = await currentWeather(userInput);
+
+        if (weatherInfo.response_status !== 200) {
+            toast(weatherInfo.error || 'Error while searching for climate');
+            console.log(weatherInfo)
+            return;
+        };
+
+        render(weatherInfo.data);
+    } finally {
+        setLoading(false);
+    }
 }
 
 document.getElementById('research').addEventListener("submit", searchWeather);
